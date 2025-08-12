@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <title>CRUD Facturas</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <h1>Invoice Management</h1>
+
+    <form id="invoicesForm">
+        <input type="text" id="invoice_id" />
+        <input type="text" id="id_transaction" placeholder="Id transaction" required />
+        <input type="number" id="id_client" placeholder="Id client" required />
+        <input type="text" id="billing_period" placeholder="Billing period" required />
+        <input type="number" id="billed_amount" placeholder="Billed amount" required />
+        <input type="number" id="amount_paid" placeholder="Amount paid" required />
+        <button type="submit">Save</button>
+    </form>
+
+    <table id="invoicesTable" border="1">
+        <thead>
+            <tr>
+                <th>ID Invoices</th>
+                <th>ID Transaction</th>
+                <th>ID Client</th>
+                <th>Billing Period</th>
+                <th>Billed Amount</th>
+                <th>Amount Paid</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+
+    <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+/**Cómo probar estos endpoints
+Abre Postman o usa fetch desde una página web.
+
+Métodos que puedes probar:
+
+GET http://localhost:3000/facturas → Lista todas las facturas.
+
+GET http://localhost:3000/facturas/1 → Muestra la reserva con ID 1.
+
+POST http://localhost:3000/facturas (en Body → raw → JSON)
+
+{
+"id_sala": 2,
+"id_responsable": 1,
+"id_empleado": 3,
+"fecha_reserva": "2025-08-15",
+"hora_inicio": "08:00:00",
+"hora_fin": "10:00:00"
+}
+
+
+PUT http://localhost:3000/facturas/1 → Modifica la reserva con ID 1.
+
+DELETE http://localhost:3000/facturas/1 → Elimina la reserva con ID 1.
+
+
+
+
+Probar un endpoint con Postman
+Supongamos que creaste un endpoint como:
+
+
+app.get("/empleados", (req, res) => {
+connection.query("SELECT * FROM empleados", (err, results) => {
+    if (err) throw err;
+    res.json(results);
+});
+});
+
+
+En Postman:
+
+Haz clic en New Tab.
+
+En el menú desplegable (que dice GET por defecto) selecciona el método que quieres probar (GET, POST, etc.).
+
+En el campo de URL escribe:
+
+http://localhost:3000/empleados
+
+
+(Cambia 3000 por el puerto que uses)
+
+Presiona el botón Send.
+
+Deberías ver la respuesta en formato JSON en la parte inferior.
+
+
+Probar un POST
+Si tienes un endpoint como:
+app.post("/empleados", (req, res) => {
+const { id_empleado, empleado_reserva, correo_empleado } = req.body;
+connection.query(
+    "INSERT INTO empleados(id_empleado, empleado_reserva, correo_empleado) VALUES (?, ?, ?)",
+    [id_empleado, empleado_reserva, correo_empleado],
+    (err, results) => {
+        if (err) throw err;
+        res.json({ mensaje: "Empleado agregado", id: results.insertId });
+    }
+);
+});
+En Postman:
+
+Cambia el método a POST.
+
+En la URL escribe:
+
+http://localhost:3000/empleados
+
+Ve a la pestaña Body.
+
+Marca la opción raw y selecciona JSON en la derecha.
+
+Escribe algo como:
+
+{
+"id_empleado": 4,
+"empleado_reserva": "Carlos Pérez",
+"correo_empleado": "carlos@example.com"
+}
+Presiona Send y verás la respuesta.
+
+Probar PUT y DELETE
+Para PUT:
+Cambias el método a PUT, la URL puede incluir un ID (http://localhost:3000/empleados/4), y envías el JSON actualizado en Body.
+
+Para DELETE:
+Cambias el método a DELETE y la URL con el ID (http://localhost:3000/empleados/4).
+
+
+
+
+enviar tu colección de Postman para que otra persona la importe y pruebe, tienes que exportarla primero.
+
+Te lo explico paso a paso:
+
+1. Abrir Postman y buscar tu colección
+En el panel izquierdo de Postman, verás tus colecciones bajo Collections.
+
+Localiza la que quieres enviar (por ejemplo: “CRUD facturas”).
+
+2. Exportar la colección
+Haz clic en los tres puntitos ⋮ al lado del nombre de la colección.
+
+Selecciona Export.
+
+Elige el formato Collection v2.1 (es el más usado).
+
+Guarda el archivo .json en tu computadora.
+
+3. Enviar el archivo
+Ahora puedes adjuntar ese archivo JSON y enviarlo por correo, WhatsApp, Google Drive o cualquier otro medio.
+
+Quien lo reciba podrá importarlo en Postman y usar tus endpoints directamente.
+
+4. Cómo importarlo (la otra persona)
+Abrir Postman.
+
+Dar clic en Import (arriba a la izquierda).
+
+Arrastrar el archivo .json o buscarlo en el explorador.
+
+La colección aparecerá lista en su lista de Collections.
+*/
